@@ -29,6 +29,32 @@ button.btn.ac_btn:hover {
     animation-delay: .3s;
 }
 
+.contact-card {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--surface-border);
+    border-radius: 1rem;
+    background: var(--card-surface);
+    box-shadow: 0 1rem 2.5rem var(--shadow-color);
+}
+
+.contact-card .section-kicker {
+    margin-bottom: .5rem;
+    color: var(--accent-color);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.contact-intro {
+    color: var(--muted-text);
+    line-height: 1.65;
+}
+
+.contact-card address { margin: 1.5rem 0 0; }
+.contact-card address a { color: var(--accent-color); font-weight: 700; text-decoration: none; }
+.contact-card address a:hover { color: var(--text-color); text-decoration: underline; }
+
 @keyframes shift-rightwards {
     0% {
         transform: translateX(-100%);

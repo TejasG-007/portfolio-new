@@ -10,12 +10,12 @@ import {
   FaInstagram,
   FaSnapchatGhost,
   FaTiktok,
-  FaCircle
+  FaFilePdf
 } from "react-icons/fa";
-import { socialprofils } from "../../content_option";
+import { useFetchData } from "../../service/data_service";
 
 const ICON_MAPPING = {
-  default: FaCircle,
+  default: FaFilePdf,
   facebook: FaFacebookF,
   github: FaGithub,
   instagram: FaInstagram,
@@ -27,15 +27,18 @@ const ICON_MAPPING = {
   youtube: FaYoutube
 };
 
-export const Socialicons = (params) => {
+export const Socialicons = () => {
+  const { data, loading, error } = useFetchData();
+        if (loading) return null;
+        if (error) return null;
   return (
     <div className="stick_follow_icon">
       <ul>
-        {Object.entries(socialprofils).map(([platform, url]) => {
+        {Object.entries(data.personal_data.social_links).map(([platform, url]) => {
           const IconComponent = ICON_MAPPING[platform] || ICON_MAPPING.default;
           return (
             <li key={platform}>
-              <a href={url}>
+              <a href={url} target="_blank" rel="noopener noreferrer" aria-label={platform}>
                 <IconComponent />
               </a>
             </li>

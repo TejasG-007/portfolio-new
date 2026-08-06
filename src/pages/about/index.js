@@ -1,23 +1,28 @@
 import React from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-import { Container, Row, Col } from "react-bootstrap";
-import {
-  dataabout,
-  meta,
-  worktimeline,
-  skills,
-  services,
-} from "../../content_option";
+import { Container, Row, Col, Spinner } from "react-bootstrap";
+import { useFetchData } from "../../service/data_service";
 
 export const About = () => {
+     const { data, loading, error } = useFetchData();
+      if (loading) {
+    return (
+      <Container className="d-flex justify-content-center align-items-center" style={{ minHeight: "80vh" }}>
+        <Spinner animation="border" variant="success" />
+      </Container>
+    );
+  }
+      if (error) return <p className="text-danger">⚠ {error}</p>;
   return (
     <HelmetProvider>
-      <Container className="About-header">
+      <Container className="About-header pb-5">
         <Helmet>
           <meta charSet="utf-8" />
-          <title> About | {meta.title}</title>
-          <meta name="description" content={meta.description} />
+          <title> About | {data.personal_data.name}</title>
+          <meta name="description" content={data.personal_data.desc?.[0] || "Learn more about Tejas Gathekar, his experience and skills in mobile development."} />
+          <meta property="og:title" content={`About | ${data.personal_data.name}`} />
+          <meta property="og:description" content={data.personal_data.desc?.[0]} />
         </Helmet>
         <Row className="mb-5 mt-3 pt-md-3">
           <Col lg="8">
@@ -27,32 +32,32 @@ export const About = () => {
         </Row>
         <Row className="sec_sp">
           <Col lg="5">
-            <h3 className="color_sec py-4">{dataabout.title}</h3>
+            <h3 className="color_sec py-4">{data.personal_data.name}</h3>
           </Col>
           <Col lg="7" className="d-flex align-items-center">
-            <div>
-              <p>{dataabout.aboutme}</p>
-            </div>
+            <div>{data.personal_data.desc?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
           </Col>
         </Row>
         <Row className=" sec_sp">
-          <Col lg="5">
-            <h3 className="color_sec py-4">Work Timline</h3>
+          <Col lg="4">
+            <p className="section-kicker">The journey</p>
+            <h3 className="color_sec py-2">Experience that ships</h3>
           </Col>
-          <Col lg="7">
-            <table className="table caption-top">
-              <tbody>
-                {worktimeline.map((data, i) => {
-                  return (
-                    <tr key={i}>
-                      <th scope="row">{data.jobtitle}</th>
-                      <td>{data.where}</td>
-                      <td>{data.date}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+          <Col lg="8">
+            <div className="experience-timeline">
+              {data.experience.map((item) => (
+                <article className="experience-card" key={item.name}>
+                  <div className="experience-period">{item.from} — {item.to}</div>
+                  <div>
+                    <h4>{item.name}</h4>
+                    <p className="experience-role">{item.designation}</p>
+                    <ul className="experience-list">
+                      {item.desc?.map((detail) => <li key={detail}>{detail}</li>)}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
           </Col>
         </Row>
         <Row className="sec_sp">
@@ -60,19 +65,12 @@ export const About = () => {
             <h3 className="color_sec py-4">Skills</h3>
           </Col>
           <Col lg="7">
-            {skills.map((data, i) => {
+            {Object.entries(data.skills || {}).map(([category, items]) => {
               return (
-                <div key={i}>
-                  <h3 className="progress-title">{data.name}</h3>
-                  <div className="progress">
-                    <div
-                      className="progress-bar"
-                      style={{
-                        width: `${data.value}%`,
-                      }}
-                    >
-                      <div className="progress-value">{data.value}%</div>
-                    </div>
+                <div key={category} className="skill-group">
+                  <h3 className="progress-title">{category}</h3>
+                  <div className="skill-tags">
+                    {items.map((skill) => <span key={skill}>{skill}</span>)}
                   </div>
                 </div>
               );
@@ -80,18 +78,18 @@ export const About = () => {
           </Col>
         </Row>
         <Row className="sec_sp">
-          <Col lang="5">
-            <h3 className="color_sec py-4">services</h3>
+          <Col lg="5">
+            <h3 className="color_sec py-4">Certifications &amp; achievements</h3>
           </Col>
           <Col lg="7">
-            {services.map((data, i) => {
-              return (
-                <div className="service_ py-4" key={i}>
-                  <h5 className="service__title">{data.title}</h5>
-                  <p className="service_desc">{data.description}</p>
-                </div>
-              );
-            })}
+            <h5 className="service__title">Certifications</h5>
+            <ul className="detail-list">
+              {data.certifications?.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <h5 className="service__title mt-4">Achievements</h5>
+            <ul className="detail-list">
+              {data.achievements?.map((item) => <li key={item}>{item}</li>)}
+            </ul>
           </Col>
         </Row>
       </Container>

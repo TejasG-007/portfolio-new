@@ -1,12 +1,13 @@
 import React from "react";
-import { Route, Routes} from "react-router-dom";
-import withRouter from "../hooks/withRouter"
+import { Route, Routes } from "react-router-dom";
+import withRouter from "../hooks/withRouter";
 import { Home } from "../pages/home";
 import { Portfolio } from "../pages/portfolio";
 import { ContactUs } from "../pages/contact";
 import { About } from "../pages/about";
-import { Socialicons } from "../components/socialicons";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
+import { PoshanCalculator } from "../pages/poshan_app/index";
+import { PrivacyPolicy } from "../pages/poshan_app/privacy_policy";
 
 const AnimatedRoutes = withRouter(({ location }) => (
   <TransitionGroup>
@@ -20,10 +21,17 @@ const AnimatedRoutes = withRouter(({ location }) => (
       unmountOnExit
     >
       <Routes location={location}>
-        <Route exact path="/" element={<Home />} />
+        {/* Main Routes */}
+        <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/contact" element={<ContactUs />} />
+        
+        {/* Poshan App Routes */}
+        <Route path="/poshan" element={<PoshanCalculator />} />
+        <Route path="/privacypolicy" element={<PrivacyPolicy />} />
+
+        {/* Wildcard Fallback */}
         <Route path="*" element={<Home />} />
       </Routes>
     </CSSTransition>
@@ -31,12 +39,7 @@ const AnimatedRoutes = withRouter(({ location }) => (
 ));
 
 function AppRoutes() {
-  return (
-    <div className="s_c">
-      <AnimatedRoutes />
-      <Socialicons />
-    </div>
-  );
+  return <AnimatedRoutes />;
 }
 
 export default AppRoutes;

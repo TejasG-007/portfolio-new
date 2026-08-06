@@ -6,6 +6,16 @@
     --text-color-2: #fff;
     --text-color-3: rgb(204, 0, 0);
     --overlay-color: rgb(12 12 12 / 63%);
+    --accent-color: #77f6ca;
+    --accent-contrast: #09221d;
+    --hero-bg: #0c1418;
+    --hero-text: #ffffff;
+    --hero-muted: rgb(255 255 255 / 72%);
+    --hero-border: rgb(255 255 255 / 22%);
+    --card-surface: #12211f;
+    --surface-border: rgb(255 255 255 / 14%);
+    --muted-text: rgb(255 255 255 / 66%);
+    --shadow-color: rgb(0 0 0 / 28%);
 }
 
 [data-theme="light"] {
@@ -16,6 +26,16 @@
     --text-color-2: #000;
     --text-color-3: rgb(204, 0, 0);
     --overlay-color: rgb(255 255 255 / 70%);
+    --accent-color: #087c68;
+    --accent-contrast: #ffffff;
+    --hero-bg: #eef7f5;
+    --hero-text: #10221f;
+    --hero-muted: rgb(16 34 31 / 74%);
+    --hero-border: rgb(16 34 31 / 24%);
+    --card-surface: #f7fbfa;
+    --surface-border: rgb(16 34 31 / 14%);
+    --muted-text: rgb(16 34 31 / 66%);
+    --shadow-color: rgb(15 52 45 / 12%);
 }
 
 html,
@@ -34,8 +54,8 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     padding-top: 60px;
-    border-left: 10px solid var(--primary-color);
-    border-right: 10px solid var(--primary-color);
+    border-left: 0;
+    border-right: 0;
 }
 
 ul {
@@ -54,6 +74,12 @@ h6 {
 a,
 a:hover {
     color: var(--text-color);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
 }
 
 p {
@@ -92,5 +118,9 @@ code {
 }
 
 .color_sec {
-    color: var(--secondary-color);
+    color: var(--accent-color);
+}
+
+.s_c {
+    padding-bottom: 6rem;
 }

@@ -1,8 +1,33 @@
 .site__header {
-    top: 10px;
+    top: 0; /* Align to top */
+    left: 0;
+    right: 0;
+    width: auto;
     padding-left: 10px;
     padding-right: 10px;
+    background-color: var(--primary-color); /* Use CSS variable */
+    z-index: 1000; /* Keep it above other elements */
+    isolation: isolate;
 }
+
+.site__header--home,
+.site__header--home .nav_ac,
+.br-top.home-frame {
+    background-color: var(--hero-bg);
+}
+
+/* Header controls must remain static; hero and route motion never affects them. */
+.site__header,
+.site__header .nav_ac,
+.site__header .nav_ac svg {
+    animation: none !important;
+    transition: none !important;
+}
+
+.theme-toggle {
+    border: 0;
+}
+
 
 .menu__button {
     color: var(--text-color);
@@ -69,6 +94,11 @@
     height: 100%;
 }
 
+.br-left,
+.br-right {
+    display: none;
+}
+
 .br-left {
     width: 10px;
     left: 0;
@@ -93,10 +123,12 @@
     top: 0;
     width: 100%;
     visibility: hidden;
+    pointer-events: none;
 }
 
 .menu__opend {
     visibility: visible !important;
+    pointer-events: auto;
 }
 
 .main__menu_ul,
@@ -204,4 +236,20 @@
     color: var(--text-color-2);
     margin-right: 10px;
     text-decoration: none;
+}
+
+@media (max-width: 575.98px) {
+    .nav_ac {
+        font-size: 1rem;
+        padding: 5px 10px;
+    }
+
+    .menu_footer {
+        gap: 1rem;
+    }
+
+    .menu_footer .d-flex {
+        flex-wrap: wrap;
+        gap: .75rem !important;
+    }
 }
