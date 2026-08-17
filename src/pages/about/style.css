@@ -117,22 +117,22 @@
 
 .experience-timeline {
     border-left: 1px solid color-mix(in srgb, var(--accent-color) 42%, transparent);
-    padding-left: 1.5rem;
+    padding-left: clamp(1rem, 5vw, 2rem);
 }
 
 .experience-card {
     position: relative;
     display: grid;
-    grid-template-columns: 8rem 1fr;
-    gap: 1.25rem;
-    padding: 0 0 2.5rem;
+    grid-template-columns: clamp(7rem, 15vw, 9rem) 1fr;
+    gap: 1.5rem;
+    padding: 0 0 3rem;
 }
 
 .experience-card:before {
     content: "";
     position: absolute;
     top: .3rem;
-    left: calc(-1.5rem - 5px);
+    left: calc(-1.25rem - 4.5px);
     width: 9px;
     height: 9px;
     border-radius: 50%;
@@ -144,9 +144,22 @@
 .experience-card h4 { margin: -.25rem 0 .25rem; font-size: 1.25rem; }
 .experience-role { margin-bottom: .8rem; color: color-mix(in srgb, var(--text-color) 66%, transparent); font-size: .9rem; }
 
-@media (max-width: 575.98px) {
-    .experience-card { grid-template-columns: 1fr; gap: .4rem; }
+@media (max-width: 767.98px) {
+    .experience-card {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    .experience-period {
+        margin-bottom: 0.25rem;
+    }
+    .experience-timeline {
+        padding-left: 1.25rem;
+    }
+    .experience-card:before {
+        left: calc(-1.25rem - 4.5px);
+    }
 }
+
 
 
 /*! CSS Used keyframes */

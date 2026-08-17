@@ -17,11 +17,12 @@
         "web-vitals": "^3.1.1"
     },
     "scripts": {
-        "start": "react-scripts start",
-        "build": "react-scripts build",
+        "fetch-project-data": "node scripts/fetch-project-data.js",
+        "start": "npm run fetch-project-data && react-scripts start",
+        "build": "npm run fetch-project-data && react-scripts build",
         "test": "react-scripts test",
         "eject": "react-scripts eject",
-        "predeploy": "yarn build && cp build/index.html build/404.html",
+        "predeploy": "npm run build && cp build/index.html build/404.html",
         "deploy": "gh-pages -d build"
     },
     "eslintConfig": {

@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "name": "Poshan Calculator",
+    "tagline": "Smart Child Growth Assessment using WHO Standards",
+    "developer": "Tejas Gathekar",
+    "copyright": "All rights reserved.",
+    "links": {
+      "playstore": "https://play.google.com/store/apps/details?id=in.tejasg.ptcal.ptcalculator",
+      "website": ""
+    },
+    "contact": {
+      "email": "admin@tejasg.in",
+      "phone": "+919146780318"
+    },
+    "loading_text": "Loading Poshan Calculator...",
+    "error_text": "Failed to load data. Please try again."
+  },
+  "hero": {
+    "badges": ["Healthcare", "Available on Google Play"],
+    "title": "Monitor Child Growth with Confidence",
+    "subtitle": "Instant, offline, and secure child growth assessments for parents, pediatricians, and Anganwadi workers. Powered by official WHO Standards.",
+    "primary_cta": "Download App",
+    "secondary_cta": "View Features",
+    "cover_image": "https://raw.githubusercontent.com/TejasG-007/ProjectData/main/images/poshan_calculator.png",
+    "stats": [
+      { "value": "1000+", "label": "Downloads" },
+      { "value": "WHO", "label": "Standards" },
+      { "value": "100%", "label": "Offline" },
+      { "value": "Zero", "label": "Data Shared" }
+    ]
+  },
+  "highlights": {
+    "badge": "Core Pillars",
+    "title": "Built for Accuracy & Trust",
+    "cards": [
+      {
+        "icon": "FiHeart",
+        "title": "WHO Growth Standards",
+        "description": "Calculations strictly follow internationally recognised WHO charts for reliable assessment."
+      },
+      {
+        "icon": "FiActivity",
+        "title": "Clinical Precision",
+        "description": "Calculate BMI, Z-scores, and percentiles instantly without manual chart plotting."
+      },
+      {
+        "icon": "FiShield",
+        "title": "Privacy by Design",
+        "description": "Works entirely offline. No cloud uploads, no ads, and absolutely zero personal data collected."
+      }
+    ]
+  },
+  "features": {
+    "badge": "App Capabilities",
+    "title": "Everything You Need in One App",
+    "items": [
+      { "title": "BMI Calculator", "desc": "Body Mass Index tailored for pediatric ages." },
+      { "title": "Exact Age Tool", "desc": "Calculates precise age in years, months, and days." },
+      { "title": "Weight-for-Age", "desc": "Instant weight appropriateness evaluation." },
+      { "title": "Height-for-Age", "desc": "Monitor stunting and overall vertical growth." },
+      { "title": "Weight-for-Height", "desc": "Identify acute malnutrition or wasting." },
+      { "title": "Nutritional Status", "desc": "Get a clear, actionable summary of the child's health." }
+    ]
+  },
+  "screenshots": {
+    "badge": "App Preview",
+    "title": "Clean, Fast, and Intuitive",
+    "images": [
+      "https://raw.githubusercontent.com/TejasG-007/ProjectData/main/images/poshan-calculator/screen-1.webp",
+      "https://raw.githubusercontent.com/TejasG-007/ProjectData/main/images/poshan-calculator/screen-2.webp",
+      "https://raw.githubusercontent.com/TejasG-007/ProjectData/main/images/poshan-calculator/screen-3.webp",
+      "https://raw.githubusercontent.com/TejasG-007/ProjectData/main/images/poshan-calculator/screen-4.webp"
+    ]
+  },
+  "faq": {
+    "badge": "FAQ",
+    "title": "Common Questions",
+    "items": [
+      { "q": "Does the app require internet?", "a": "No, all calculators function 100% offline." },
+      { "q": "Who is this app for?", "a": "It is designed for parents, pediatricians, and community health workers (like Anganwadi staff)." },
+      { "q": "Are the results clinically valid?", "a": "Yes, results are derived directly from the World Health Organization (WHO) Child Growth Standards formulas." }
+    ]
+  },
+  "cta": {
+    "title": "Ready to simplify growth monitoring?",
+    "description": "Join healthcare professionals and parents who trust Poshan Calculator for daily assessments.",
+    "support_title": "Need Help?",
+    "support_desc": "Our team is here for you."
+  }
+}

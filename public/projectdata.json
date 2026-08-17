@@ -1,0 +1,271 @@
+{
+  "personal_data": {
+    "name": "Tejas Gathekar",
+    "designation": "Mobile Application Developer",
+    "title": "Kotlin Multiplatform • Android • iOS • Flutter",
+    "location": "Pune, Maharashtra, India",
+    "email": "tejasgathekar78@gmail.com",
+    "phone": "+91 9146780318",
+    "social_links": {
+      "linkedin": "https://www.linkedin.com/in/tejas-gathekar/",
+      "github": "https://github.com/TejasG-007",
+      "instagram": "https://www.instagram.com/tejasg007/",
+      "resume": "https://raw.githubusercontent.com/TejasG-007/ProjectData/main/resume/TejasGathekar.pdf"
+    },
+    "desc": [
+      "Mobile Application Developer with nearly 5 years of experience building high-quality Android, iOS, Flutter and Kotlin Multiplatform applications for enterprise customers.",
+      "Passionate about scalable architecture, clean code and creating seamless mobile experiences using modern technologies and best engineering practices."
+    ]
+  },
+
+  "experience": [
+    {
+      "name": "Würth IT India",
+      "designation": "Mobile Application Developer",
+      "from": "Apr 2025",
+      "to": "Present",
+      "desc": [
+        "Develop enterprise mobile applications using Kotlin Multiplatform, Jetpack Compose and SwiftUI.",
+        "Build shared business logic while delivering native experiences on Android and iOS.",
+        "Develop product search, branch locator, order management and location-based features.",
+        "Improve app performance, stability and user experience through modern engineering practices."
+      ]
+    },
+    {
+      "name": "Accenture",
+      "designation": "Packaged App Development Analyst",
+      "from": "Sep 2021",
+      "to": "Apr 2025",
+      "desc": [
+        "Built enterprise Flutter applications used across global retail stores.",
+        "Integrated REST APIs, Firebase, BLE devices and Zebra enterprise hardware.",
+        "Implemented scalable architectures with Clean Architecture and MVVM.",
+        "Delivered production-ready features while improving application performance."
+      ]
+    },
+    {
+      "name": "Vensark Tech",
+      "designation": "Flutter Developer",
+      "from": "Jul 2020",
+      "to": "Aug 2021",
+      "desc": [
+        "Developed Flutter mobile applications and responsive web solutions.",
+        "Integrated Firebase services and modern UI components.",
+        "Worked closely with clients to deliver high-quality digital products."
+      ]
+    }
+  ],
+
+  "skills": {
+    "languages": [
+      "Kotlin",
+      "Java",
+      "Dart",
+      "Swift"
+    ],
+    "mobile": [
+      "Android",
+      "Jetpack Compose",
+      "Kotlin Multiplatform",
+      "Flutter",
+      "SwiftUI",
+      "XML"
+    ],
+    "architecture": [
+      "Clean Architecture",
+      "MVVM",
+      "Repository Pattern",
+      "Offline First",
+      "Modularisation"
+    ],
+    "libraries": [
+      "Coroutines",
+      "Flow",
+      "Koin",
+      "Firebase",
+      "Room",
+      "Retrofit",
+      "SQLite"
+    ],
+    "tools": [
+      "Android Studio",
+      "Xcode",
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "Azure DevOps",
+      "Postman",
+      "Figma"
+    ],
+    "others": [
+      "REST APIs",
+      "BLE",
+      "Google Maps",
+      "ML Kit",
+      "Payment Integration",
+      "Push Notifications"
+    ]
+  },
+
+  "certifications": [
+    "Microsoft Azure Fundamentals (AZ-900)",
+    "Microsoft Azure Administrator Associate",
+    "Microsoft DevOps Engineer Expert",
+    "Kotlin Multiplatform Masterclass"
+  ],
+
+  "achievements": [
+    "Accenture ACE Award Recipient",
+    "Nearly 5 years of enterprise mobile development experience",
+    "Developed applications used by global enterprise customers",
+    "Published open-source Flutter plugins"
+  ],
+
+  "project_data": [
+    {
+      "name": "Würth NEXT",
+      "desc_short": "Enterprise B2B Commerce Platform",
+      "desc": "A Kotlin Multiplatform application powering Android and iOS with shared business logic, featuring product search, branch locator, order management and location services.",
+      "tech_stack": [
+        "Kotlin Multiplatform",
+        "Jetpack Compose",
+        "SwiftUI",
+        "Koin",
+        "REST APIs"
+      ],
+      "images": [
+        "YOUR_PROJECT_IMAGE"
+      ],
+      "web_link": "",
+      "git_link": ""
+    },
+    {
+      "name": "Enterprise Retail Applications",
+      "desc_short": "Flutter Enterprise Solutions",
+      "desc": "Built business-critical Flutter applications for global retail operations with hardware integration, offline support and scalable architecture.",
+      "tech_stack": [
+        "Flutter",
+        "Firebase",
+        "SQLite",
+        "GetX",
+        "Provider"
+      ],
+      "images": [
+        "YOUR_PROJECT_IMAGE"
+      ],
+      "web_link": "",
+      "git_link": ""
+    },
+    {
+  "name": "Poshan Calculator",
+  "desc_short": "Android Kotlin Multiplatform Healthcare Application",
+  "desc": "A modern child growth assessment application built using Kotlin Multiplatform, enabling healthcare professionals, Anganwadi workers, and parents to calculate BMI, assess nutritional status, and monitor child growth based on WHO Child Growth Standards through a simple and intuitive interface.",
+  "tech_stack": [
+    "Kotlin Multiplatform",
+    "Jetpack Compose",
+    "Kotlin",
+    "MVVM",
+    "Material 3",
+    "Android"
+  ],
+  "images": [
+    "https://raw.githubusercontent.com/TejasG-007/ProjectData/refs/heads/main/images/poshan_calculator.png"
+  ],
+  "web_link": "https://play.google.com/store/apps/details?id=in.tejasg.ptcal.ptcalculator",
+  "git_link": "https://tejasg.in/poshan"
+},
+    {
+      "name": "Zebra Scan & Print Plugin",
+      "desc_short": "Open Source Flutter Plugin",
+      "desc": "An open-source plugin enabling barcode scanning and printing using Zebra DataWedge SDK for enterprise Flutter applications.",
+      "tech_stack": [
+        "Flutter",
+        "Android",
+        "DataWedge",
+        "Kotlin"
+      ],
+      "images": [
+        "YOUR_PROJECT_IMAGE"
+      ],
+      "web_link": "",
+      "git_link": "https://github.com/TejasG-007"
+    },
+    {
+      "name": "SMS Watcher Plugin",
+      "desc_short": "Flutter Plugin",
+      "desc": "A lightweight Flutter plugin for securely monitoring incoming SMS messages and simplifying OTP workflows.",
+      "tech_stack": [
+        "Flutter",
+        "Android",
+        "Kotlin"
+      ],
+      "images": [
+        "YOUR_PROJECT_IMAGE"
+      ],
+      "web_link": "",
+      "git_link": "https://github.com/TejasG-007"
+    },
+    {
+      "name": "ERP Management System",
+      "desc_short": "Educational ERP Platform",
+      "desc": "A complete ERP solution for managing students, assignments, attendance and administration across educational institutions.",
+      "tech_stack": [
+        "Flutter",
+        "Firebase",
+        "REST API"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/TejasG-007/ProjectData/main/images/erp_app.png"
+      ],
+      "web_link": "https://tejasg-007.github.io/EPR-system-mgmt.github.io/#/",
+      "git_link": "https://github.com/TejasG-007/EPR-system-mgmt.github.io"
+    },
+    {
+      "name": "Social Media Platform",
+      "desc_short": "Community Engagement App",
+      "desc": "A social networking platform with media sharing, messaging and collaborative features designed for educational communities.",
+      "tech_stack": [
+        "Flutter",
+        "Firebase"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/TejasG-007/ProjectData/main/images/SMPO.png"
+      ],
+      "web_link": "https://tejasg-007.github.io/SocialMEdiaApp.github.io/#/",
+      "git_link": "https://github.com/TejasG-007/SocialMEdiaApp.github.io.git"
+    },
+    {
+      "name": "Health Monitoring App",
+      "desc_short": "Healthcare Mobile Solution",
+      "desc": "A healthcare application for tracking medical reports, monitoring health status and sending emergency alerts.",
+      "tech_stack": [
+        "Flutter",
+        "Firebase"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/TejasG-007/ProjectData/main/images/banner.jpg"
+      ],
+      "web_link": "",
+      "git_link": "https://github.com/TejasG-007/MedG-byt.git"
+    },
+    {
+      "name": "Smart Parking Application",
+      "desc_short": "IoT Parking Solution",
+      "desc": "An IoT-powered smart parking system enabling real-time parking availability, reservations and automated management.",
+      "tech_stack": [
+        "Flutter",
+        "Firebase",
+        "IoT"
+      ],
+      "images": [
+        "https://raw.githubusercontent.com/TejasG-007/ProjectData/main/images/iot5.png"
+      ],
+      "web_link": "",
+      "git_link": "https://github.com/TejasG-007/IOTmobile"
+    }
+  ],
+
+  "site_data": {
+    "copyright": "© 2026 Tejas Gathekar. All Rights Reserved."
+  }
+}

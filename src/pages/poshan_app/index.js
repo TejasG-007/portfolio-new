@@ -14,8 +14,7 @@ import {
 
 import { useFetchData } from "../../service/data_service";
 
-const URL =
-  "https://raw.githubusercontent.com/TejasG-007/ProjectData/refs/heads/main/poshan_calculator.json";
+const URL = process.env.PUBLIC_URL + "/poshan_calculator.json";
 
 // Map dynamic icon keys to React icons safely
 const ICON_MAP = {

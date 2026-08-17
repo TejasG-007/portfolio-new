@@ -1,8 +1,9 @@
 .po_items_ho {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: clamp(1.25rem, 3vw, 2rem);
 }
+
 
 .project-card {
     display: flex;
@@ -59,6 +60,13 @@
     margin-bottom: 1rem;
 }
 
+@media (max-width: 768px) {
+    .project-summary p {
+        min-height: auto;
+    }
+}
+
+
 .project-label { color: var(--accent-color); font-size: .7rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
 
 .tech-stack {
@@ -90,4 +98,9 @@
 .project-links a { display: inline-flex; align-items: center; gap: .4rem; color: var(--accent-color); font-size: .85rem; font-weight: 700; text-decoration: none; }
 .project-links a:hover { color: var(--text-color); text-decoration: underline; }
 .section-kicker { margin: 0 0 .5rem; color: var(--accent-color); font-size: .75rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }.portfolio-intro { max-width: 42rem; color: var(--muted-text); }
-@media (max-width: 575.98px) { .po_items_ho { grid-template-columns: 1fr; gap: 1rem; } .project-summary p { min-height: 0; } }
+@media (max-width: 575.98px) {
+    .po_items_ho { grid-template-columns: 1fr; gap: 1.5rem; }
+    .project-summary p { min-height: 0; }
+    .project-summary h4 { font-size: 1.2rem; }
+}
+

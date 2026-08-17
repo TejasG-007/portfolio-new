@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 
-const DEFAULT_URL =
-  "https://raw.githubusercontent.com/TejasG-007/ProjectData/refs/heads/main/projectdata.json";
+const DEFAULT_URL = process.env.PUBLIC_URL + "/projectdata.json";
 
 export const useFetchData = (url = DEFAULT_URL) => {
   const [data, setData] = useState(null);

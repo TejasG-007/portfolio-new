@@ -4,8 +4,7 @@ import { Helmet, HelmetProvider } from "react-helmet-async";
 import { FiShield, FiCheckCircle, FiLock } from "react-icons/fi";
 import { useFetchData } from "../../service/data_service"; // Adjust import path if needed
 
-const PRIVACY_URL =
-  "https://raw.githubusercontent.com/TejasG-007/ProjectData/refs/heads/main/privacy_policy.json";
+const PRIVACY_URL = process.env.PUBLIC_URL + "/privacy_policy.json";
 
 export const PrivacyPolicy = () => {
   const { data, loading, error } = useFetchData(PRIVACY_URL);
@@ -42,7 +41,7 @@ export const PrivacyPolicy = () => {
 
   return (
     <HelmetProvider>
-      <main className="product-page" style={{ paddingBottom: "60px" }}>
+      <main className="product-page" style={{ paddingBottom: "100px" }}>
         <Helmet>
           <meta charSet="utf-8" />
           <title>{data.header?.title || "Privacy Policy"} | {data.app_name}</title>
@@ -52,14 +51,14 @@ export const PrivacyPolicy = () => {
         {/* ================= HEADER ================= */}
       <section
         className="hero page-container"
-        style={{ minHeight: "auto", padding: "40px 0 20px" }}
+        style={{ minHeight: "auto", padding: "clamp(40px, 10vh, 80px) 0 20px" }}
       >
         <div className="hero-content" style={{ maxWidth: "800px" }}>
           <span className="hero-badge">
             <FiShield /> &nbsp;{data.header?.badge}
           </span>
 
-          <h1 style={{ fontSize: "2.5rem", marginBottom: "10px" }}>
+          <h1 style={{ fontSize: "clamp(2rem, 5vw, 3rem)", marginBottom: "10px" }}>
             {data.header?.title}
           </h1>
 
