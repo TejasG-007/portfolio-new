@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 
 const DEFAULT_URL = process.env.PUBLIC_URL + "/projectdata.json";
 
@@ -7,48 +7,30 @@ export const useFetchData = (url = DEFAULT_URL) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    if (!url) {
-      setError("URL is required");
-      setLoading(false);
-      return;
-    }
+  const fetchData = useCallback(async () => {
+    if (!url) return;
+    try {
+      setLoading(true);
+      setError(null);
 
-    let isMounted = true;
+      const response = await fetch(url);
 
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-
-        const response = await fetch(url);
-
-        if (!response.ok) {
-          throw new Error(`Failed to fetch data (${response.status})`);
-        }
-
-        const json = await response.json();
-
-        if (isMounted) {
-          setData(json);
-        }
-      } catch (err) {
-        if (isMounted) {
-          setError(err.message);
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
+      if (!response.ok) {
+        throw new Error(`Failed to fetch data (${response.status})`);
       }
-    };
 
-    fetchData();
-
-    return () => {
-      isMounted = false;
-    };
+      const json = await response.json();
+      setData(json);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   }, [url]);
 
-  return { data, loading, error };
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  return { data, loading, error, retry: fetchData };
 };

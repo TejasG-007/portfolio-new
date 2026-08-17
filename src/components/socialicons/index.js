@@ -1,5 +1,6 @@
 import React from "react";
 import "./style.css";
+import { Skeleton } from "../Skeleton";
 import {
   FaGithub,
   FaTwitter,
@@ -29,8 +30,15 @@ const ICON_MAPPING = {
 
 export const Socialicons = () => {
   const { data, loading, error } = useFetchData();
-        if (loading) return null;
-        if (error) return null;
+        if (loading) {
+          return (
+            <div className="stick_follow_icon">
+              <div className="skeleton skeleton-circle" style={{ width: '20px', height: '150px', borderRadius: '10px' }} />
+            </div>
+          );
+        }
+        if (error || !data) return null;
+
   return (
     <div className="stick_follow_icon">
       <ul>

@@ -8,9 +8,6 @@
     z-index: 10;
 }
 
-
-
-
 .stick_follow_icon ul {
     list-style: none;
     padding: 0;
@@ -68,6 +65,7 @@
         margin: 4rem 0 2rem;
         top: unset;
         left: unset;
+        right: unset;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -105,4 +103,8 @@
     }
 }
 
-
+@media (max-height: 450px) {
+    .stick_follow_icon {
+        display: none;
+    }
+}

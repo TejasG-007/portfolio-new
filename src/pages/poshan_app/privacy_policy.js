@@ -1,33 +1,41 @@
 import React from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Container } from "react-bootstrap";
 import { FiShield, FiCheckCircle, FiLock } from "react-icons/fi";
 import { useFetchData } from "../../service/data_service"; // Adjust import path if needed
+import { Skeleton, SkeletonText } from "../../components/Skeleton";
+import ErrorMessage from "../../components/ErrorMessage";
 
 const PRIVACY_URL = process.env.PUBLIC_URL + "/privacy_policy.json";
 
 export const PrivacyPolicy = () => {
-  const { data, loading, error } = useFetchData(PRIVACY_URL);
+  const { data, loading, error, retry } = useFetchData(PRIVACY_URL);
 
   if (loading) {
     return (
-      <section
-        className="section page-container"
-        style={{ minHeight: "70vh", display: "grid", placeItems: "center" }}
-      >
-        <h2>Loading Privacy Policy...</h2>
-      </section>
+      <main className="product-page">
+        <section className="hero page-container" style={{ minHeight: "auto", padding: "80px 0 20px" }}>
+          <div className="hero-content">
+            <Skeleton className="hero-badge" style={{ width: '120px' }} />
+            <Skeleton className="skeleton-title" style={{ height: '3rem' }} />
+            <SkeletonText lines={2} />
+          </div>
+        </section>
+        <section className="section page-container">
+          <Skeleton className="skeleton-rect" style={{ height: '500px', borderRadius: '16px' }} />
+        </section>
+      </main>
     );
   }
 
-  if (error || !data) {
+  if (error) return <ErrorMessage message={error} retry={retry} />;
+
+  if (!data) {
     return (
-      <section
-        className="section page-container"
-        style={{ minHeight: "70vh", display: "grid", placeItems: "center" }}
-      >
-        <h2>{error || "Failed to load privacy policy."}</h2>
-      </section>
+      <Container className="text-center py-5">
+        <h3>Privacy Policy is currently unavailable.</h3>
+      </Container>
     );
   }
 

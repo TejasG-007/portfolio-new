@@ -7,6 +7,26 @@ import { FaAndroid, FaApple, FaArrowRight } from "react-icons/fa";
 import { FiLayers } from "react-icons/fi";
 import { useFetchData } from "../../service/data_service";
 import profileImage from "../../assets/images/profiles.jpg";
+import { Skeleton } from "../../components/Skeleton";
+
+const ImageWithSkeleton = ({ src, alt, className, onLoad }) => {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <div className={className} style={{ position: 'relative' }}>
+      {!loaded && <Skeleton className="skeleton-rect" style={{ position: 'absolute', inset: 0, height: '100%' }} />}
+      <img
+        src={src}
+        alt={alt}
+        onLoad={() => {
+          setLoaded(true);
+          if (onLoad) onLoad();
+        }}
+        style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.3s' }}
+      />
+    </div>
+  );
+};
+
 
 const DEFAULT_PERSONAL = {
   name: "Tejas Gathekar",
@@ -61,7 +81,10 @@ export const Home = () => {
                 <span></span> Available for impactful mobile work
               </p>
 
-              <h2 className="hero-name">Hi, I’m {personal.name.split(" ")[0]}.</h2>
+              <h2 className="hero-name">
+                {loading ? <Skeleton className="skeleton-title" style={{ width: '250px', margin: 0 }} /> : `Hi, I’m ${personal.name.split(" ")[0]}.`}
+              </h2>
+
 
               <h1 className="hero-role">
                 {isCompact ? personal.title : (
@@ -104,12 +127,13 @@ export const Home = () => {
             <div className="visual-orbit orbit-two"></div>
             <div className="phone-shell">
               <div className={`phone-screen ${isPortraitReady ? "portrait-ready" : ""}`}>
-                <img
+                <ImageWithSkeleton
                   className="phone-portrait"
                   src={profileImage}
                   alt=""
                   onLoad={() => setPortraitReady(true)}
                 />
+
 
                 {loading && (
                   <div className="phone-loading-overlay">

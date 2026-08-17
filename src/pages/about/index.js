@@ -3,17 +3,43 @@ import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Container, Row, Col, Spinner } from "react-bootstrap";
 import { useFetchData } from "../../service/data_service";
+import { Skeleton, SkeletonText } from "../../components/Skeleton";
+import ErrorMessage from "../../components/ErrorMessage";
 
 export const About = () => {
-     const { data, loading, error } = useFetchData();
-      if (loading) {
+  const { data, loading, error, retry } = useFetchData();
+
+  if (loading) {
     return (
-      <Container className="d-flex justify-content-center align-items-center" style={{ minHeight: "80vh" }}>
-        <Spinner animation="border" variant="success" />
+      <Container className="About-header pb-5">
+        <Row className="mb-5 mt-3 pt-md-3">
+          <Col lg="8">
+            <Skeleton className="skeleton-title" style={{ height: '3.5rem', width: '40%' }} />
+            <hr className="t_border my-4 ml-0 text-left" />
+          </Col>
+        </Row>
+        <Row className="sec_sp">
+          <Col lg="5"><Skeleton className="skeleton-title" /></Col>
+          <Col lg="7"><SkeletonText lines={4} /></Col>
+        </Row>
+        <Row className="sec_sp">
+          <Col lg="4"><Skeleton className="skeleton-title" /></Col>
+          <Col lg="8"><Skeleton className="skeleton-rect" style={{ height: '400px' }} /></Col>
+        </Row>
       </Container>
     );
   }
-      if (error) return <p className="text-danger">⚠ {error}</p>;
+
+  if (error) return <ErrorMessage message={error} retry={retry} />;
+
+  if (!data || !data.personal_data) {
+    return (
+      <Container className="text-center py-5">
+        <h3>Information is currently unavailable.</h3>
+      </Container>
+    );
+  }
+
   return (
     <HelmetProvider>
       <Container className="About-header pb-5">

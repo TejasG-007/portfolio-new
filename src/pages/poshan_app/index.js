@@ -2,6 +2,7 @@ import React from "react";
 import "./style.css";
 
 import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Container } from "react-bootstrap";
 import {
   FiExternalLink,
   FiActivity,
@@ -13,6 +14,24 @@ import {
 } from "react-icons/fi";
 
 import { useFetchData } from "../../service/data_service";
+import { Skeleton, SkeletonText } from "../../components/Skeleton";
+import ErrorMessage from "../../components/ErrorMessage";
+
+const ImageWithSkeleton = ({ src, alt, className }) => {
+  const [loaded, setLoaded] = React.useState(false);
+  return (
+    <div className={className} style={{ position: 'relative' }}>
+      {!loaded && <Skeleton className="skeleton-rect" style={{ position: 'absolute', inset: 0, height: '100%', borderRadius: 'inherit' }} />}
+      <img
+        src={src}
+        alt={alt}
+        onLoad={() => setLoaded(true)}
+        style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.3s' }}
+      />
+    </div>
+  );
+};
+
 
 const URL = process.env.PUBLIC_URL + "/poshan_calculator.json";
 
@@ -24,25 +43,41 @@ const ICON_MAP = {
 };
 
 export const PoshanCalculator = () => {
-  const { data, loading, error } = useFetchData(URL);
+  const { data, loading, error, retry } = useFetchData(URL);
 
   if (loading) {
     return (
-      <section className="section page-container">
-        <div style={{ minHeight: "70vh", display: "grid", placeItems: "center" }}>
-          <h2>Loading...</h2>
-        </div>
-      </section>
+      <main className="product-page">
+        <section className="hero page-container">
+          <div className="hero-content">
+            <Skeleton className="hero-badge" style={{ width: '150px' }} />
+            <Skeleton className="skeleton-title" style={{ height: '4rem', marginTop: '20px' }} />
+            <SkeletonText lines={3} />
+            <div className="hero-buttons">
+              <Skeleton style={{ width: '160px', height: '56px', borderRadius: '16px' }} />
+              <Skeleton style={{ width: '160px', height: '56px', borderRadius: '16px' }} />
+            </div>
+          </div>
+          <div className="hero-image">
+            <Skeleton className="skeleton-rect" style={{ height: '400px', borderRadius: '40px' }} />
+          </div>
+        </section>
+        <section className="section page-container">
+          <div className="features-grid">
+            {[1, 2, 3].map(i => <Skeleton key={i} className="skeleton-rect" style={{ height: '250px', borderRadius: '24px' }} />)}
+          </div>
+        </section>
+      </main>
     );
   }
 
-  if (error || !data) {
+  if (error) return <ErrorMessage message={error} retry={retry} />;
+
+  if (!data) {
     return (
-      <section className="section page-container">
-        <div style={{ minHeight: "70vh", display: "grid", placeItems: "center" }}>
-          <h2>{error || "Failed to load application data."}</h2>
-        </div>
-      </section>
+      <Container className="text-center py-5">
+        <h3>Application details are currently unavailable.</h3>
+      </Container>
     );
   }
 
@@ -108,7 +143,7 @@ export const PoshanCalculator = () => {
         </div>
 
         <div className="hero-image">
-          <img src={data.hero?.cover_image || data.cover_image} alt={data.name} />
+          <ImageWithSkeleton src={data.hero?.cover_image || data.cover_image} alt={data.name} />
         </div>
       </section>
 
@@ -197,7 +232,7 @@ export const PoshanCalculator = () => {
 
       {/* ================= FAQ ================= */}
       {faqItems.length > 0 && (
-        <section className="section page-container">
+        <section className="section page-container" id="faq">
           <div className="section-heading">
             <span className="section-badge">
               {data.faq?.badge || "FAQ"}
@@ -214,7 +249,7 @@ export const PoshanCalculator = () => {
       key={idx}
     >
       <div className="timeline-dot" />
-      <div>
+      <div className="w-100">
         <h3>
           {item.q || item.question}
         </h3>

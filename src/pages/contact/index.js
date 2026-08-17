@@ -3,17 +3,47 @@ import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Container, Row, Col, Spinner } from "react-bootstrap";
 import { useFetchData } from "../../service/data_service";
+import { Skeleton, SkeletonText } from "../../components/Skeleton";
+import ErrorMessage from "../../components/ErrorMessage";
 
 export const ContactUs = () => {
-const { data, loading, error } = useFetchData();
-      if (loading) {
+  const { data, loading, error, retry } = useFetchData();
+
+  if (loading) {
     return (
-      <Container className="d-flex justify-content-center align-items-center" style={{ minHeight: "80vh" }}>
-        <Spinner animation="border" variant="success" />
+      <Container className="pb-5">
+        <Row className="mb-5 mt-3 pt-md-3">
+          <Col lg="8">
+            <Skeleton className="skeleton-title" style={{ height: '3.5rem', width: '50%' }} />
+            <hr className="t_border my-4 ml-0 text-left" />
+          </Col>
+        </Row>
+        <Row className="sec_sp">
+          <Col lg="6">
+            <div className="contact-card">
+              <Skeleton className="skeleton-text" style={{ width: '100px' }} />
+              <Skeleton className="skeleton-title" />
+              <SkeletonText lines={3} />
+              <div className="mt-4">
+                <SkeletonText lines={3} />
+              </div>
+            </div>
+          </Col>
+        </Row>
       </Container>
     );
   }
-      if (error) return <p className="text-danger">⚠ {error}</p>;
+
+  if (error) return <ErrorMessage message={error} retry={retry} />;
+
+  if (!data || !data.personal_data) {
+    return (
+      <Container className="text-center py-5">
+        <h3>Contact details are currently unavailable.</h3>
+      </Container>
+    );
+  }
+
 
   return (
     <HelmetProvider>

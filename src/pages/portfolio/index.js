@@ -5,17 +5,57 @@ import { Container, Row, Col, Spinner } from "react-bootstrap";
 import { FaCodeBranch } from "react-icons/fa";
 import { FiExternalLink } from "react-icons/fi";
 import { useFetchData } from "../../service/data_service";
+import { SkeletonCard, SkeletonText, Skeleton } from "../../components/Skeleton";
+import ErrorMessage from "../../components/ErrorMessage";
+
+const ImageWithSkeleton = ({ src, alt, className }) => {
+  const [loaded, setLoaded] = React.useState(false);
+  return (
+    <div className={className} style={{ position: 'relative' }}>
+      {!loaded && <Skeleton className="skeleton-rect" style={{ position: 'absolute', inset: 0, height: '100%' }} />}
+      <img
+        src={src}
+        alt={alt}
+        onLoad={() => setLoaded(true)}
+        style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.3s' }}
+      />
+    </div>
+  );
+};
 
 export const Portfolio = () => {
-  const { data, loading, error } = useFetchData();
+
+  const { data, loading, error, retry } = useFetchData();
+
   if (loading) {
     return (
-      <Container className="d-flex justify-content-center align-items-center" style={{ minHeight: "80vh" }}>
-        <Spinner animation="border" variant="success" />
+      <Container className="About-header pb-5">
+        <Row className="mb-5 mt-3 pt-md-3">
+          <Col lg="8">
+            <Skeleton className="skeleton-text" style={{ width: '120px' }} />
+            <Skeleton className="skeleton-title" style={{ height: '3.5rem', width: '80%' }} />
+            <SkeletonText lines={2} />
+          </Col>
+        </Row>
+        <div className="po_items_ho">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <SkeletonCard key={i} />
+          ))}
+        </div>
       </Container>
     );
   }
-  if (error) return <p className="text-danger">⚠ {error}</p>;
+
+  if (error) return <ErrorMessage message={error} retry={retry} />;
+
+  if (!data || !data.project_data || data.project_data.length === 0) {
+    return (
+      <Container className="text-center py-5">
+        <h3>No projects found.</h3>
+      </Container>
+    );
+  }
+
 
   return (
     <HelmetProvider>
@@ -40,8 +80,9 @@ export const Portfolio = () => {
             return (
               <article key={i} className="project-card">
                 {item.images?.[0] && item.images[0] !== "YOUR_PROJECT_IMAGE" ? (
-                  <div className="project-media"><img src={item.images[0]} alt={`${item.name} preview`} /></div>
+                  <ImageWithSkeleton src={item.images[0]} alt={`${item.name} preview`} className="project-media" />
                 ) : (
+
                   <div className={`project-placeholder project-gradient-${i % 4}`} aria-label={`${item.name} project`}>
                     <span className="project-number">0{i + 1}</span>
                     <strong>{item.desc_short}</strong>

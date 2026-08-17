@@ -19,15 +19,14 @@ const Headermain = () => {
   const handleToggle = () => setActive((prev) => !prev);
   const closeMenu = () => setActive(false);
 
-  if (loading) return null;
-
   if (error) {
-    return <div className="text-danger">⚠ {error}</div>;
+    return <header className="fixed-top site__header"><div className="text-danger p-2">⚠ {error}</div></header>;
   }
 
-  const personal = data?.personal_data;
+  const personal = data?.personal_data || { name: "TEJAS" };
   const social = personal?.social_links;
   const isHome = location.pathname === "/";
+
 
   return (
     <>
