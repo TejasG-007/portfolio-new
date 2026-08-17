@@ -1,11 +1,14 @@
 .stick_follow_icon {
     top: 50%;
-    left: clamp(10px, 2vw, 30px);
+    right: clamp(20px, 3vw, 40px);
     width: 20px;
     height: 200px;
     position: fixed;
     margin-top: -100px;
+    z-index: 10;
 }
+
+
 
 
 .stick_follow_icon ul {
@@ -22,7 +25,7 @@
 
 .stick_follow_icon p {
     top: 70px;
-    left: -24px;
+    right: -24px;
     width: 68px;
     height: 20px;
     color: var(--text-color);
@@ -31,7 +34,7 @@
     line-height: 1.2;
     white-space: nowrap;
     position: relative;
-    transform: rotate( -90deg);
+    transform: rotate(90deg);
 }
 
 .stick_follow_icon ul li {
@@ -48,7 +51,7 @@
 
 .stick_follow_icon p:after {
     top: 9px;
-    right: -48px;
+    left: -48px;
     width: 40px;
     height: 1px;
     content: "";
@@ -57,35 +60,49 @@
     background-color: var(--text-color);
 }
 
-@media only screen and (max-width: 991px) {
+@media only screen and (max-width: 1300px) {
     .stick_follow_icon {
-        width: unset;
-        height: unset;
-        position: static;
-        margin-top: unset;
+        width: 100%;
+        height: auto;
+        position: relative;
+        margin: 4rem 0 2rem;
+        top: unset;
+        left: unset;
         display: flex;
-        flex-direction: row-reverse;
-        justify-content: center;
-        padding: 40px 0;
+        flex-direction: column;
         align-items: center;
+        justify-content: center;
+        z-index: 1;
+    }
+    .stick_follow_icon ul {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 0.75rem;
+        padding: 0;
+    }
+    .stick_follow_icon ul li {
+        display: inline-block;
+        margin: 0;
+        font-size: 1.5rem;
     }
     .stick_follow_icon p {
         top: unset;
         left: unset;
-        width: unset;
-        height: unset;
+        width: auto;
+        height: auto;
         white-space: nowrap;
         position: relative;
         transform: unset;
-        font-size: 17px;
-        margin-right: 65px;
+        font-size: 13px;
+        font-weight: 500;
+        margin: 0;
+        opacity: 0.5;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
     }
-    .stick_follow_icon ul {
-        margin-bottom: 20px;
-    }
-    .stick_follow_icon ul li {
-        display: inline;
-        margin-bottom: 29px;
-        margin-right: 10px;
+    .stick_follow_icon p:after {
+        display: none;
     }
 }
+
+
